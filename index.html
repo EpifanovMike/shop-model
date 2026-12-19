@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Финансовая модель розничной сети (РФ)</title>
+    <title>Финансовая модель розничной сети (РФ) | Glass Edition</title>
+    <!-- Подключаем переименованные файлы стилей -->
     <link rel="stylesheet" href="style_v2.css">
     <link rel="stylesheet" href="animations_v2.css">
     <!-- SheetJS для экспорта в Excel -->
@@ -47,12 +48,23 @@
                     <option value="custom">Настраиваемый режим</option>
                 </select>
 
-                <div style="display: flex; gap: 4px; align-items: center;">
-                    <input type="number" id="rateUSD" value="92.0" step="0.1" style="width: 60px;" title="Курс USD">
-                    <input type="number" id="rateEUR" value="100.0" step="0.1" style="width: 60px;" title="Курс EUR">
-                    <input type="number" id="rateCNY" value="12.7" step="0.1" style="width: 60px;" title="Курс CNY">
-                    <button id="fetchRatesBtn" title="Загрузить курсы ЦБ РФ">↻ ЦБ РФ</button>
-                    <span id="ratesStatus" style="font-size: 10px; opacity: 0.7;">Базовые</span>
+                <!-- ИСПРАВЛЕНО: Добавлены подписи валют над полями ввода курсов -->
+                <div style="display: flex; gap: 6px; align-items: center;">
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                        <span style="font-size: 9px; color: var(--text-dim); font-weight: 700; text-align: center;">USD</span>
+                        <input type="number" id="rateUSD" value="92.0" step="0.1" style="width: 60px;" title="Курс USD">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                        <span style="font-size: 9px; color: var(--text-dim); font-weight: 700; text-align: center;">EUR</span>
+                        <input type="number" id="rateEUR" value="100.0" step="0.1" style="width: 60px;" title="Курс EUR">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                        <span style="font-size: 9px; color: var(--text-dim); font-weight: 700; text-align: center;">CNY</span>
+                        <input type="number" id="rateCNY" value="12.7" step="0.1" style="width: 60px;" title="Курс CNY">
+                    </div>
+                    
+                    <button id="fetchRatesBtn" title="Загрузить курсы ЦБ РФ" style="height: 34px; margin-top: auto;">↻ ЦБ РФ</button>
+                    <span id="ratesStatus" style="font-size: 10px; opacity: 0.7; margin-top: auto;">Базовые</span>
                 </div>
 
                 <button onclick="initDefaultScenarios(); syncInputsFromState(); saveState(); renderAll();" class="secondary">Демо-данные</button>
@@ -60,8 +72,8 @@
                 <button id="exportExcelBtn" class="success">Excel (.xlsx)</button>
                 <button id="printBtn" class="primary">Печать / PDF</button>
                 
-                <!-- Кнопка справки -->
-                <a href="help.html" class="btn-link" target="_blank">[? Справка]</a>
+                <!-- Кнопка справки ведет на help_v2.html -->
+                <a href="help_v2.html" class="btn-link" title="Открыть справку">❓ Справка</a>
             </div>
         </header>
 
@@ -375,6 +387,7 @@
 
     </div>
 
+    <!-- Подключаем переименованные JS файлы -->
     <script src="formulas_v2.js"></script>
     <script src="app_v2.js"></script>
 </body>
