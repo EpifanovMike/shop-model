@@ -1,423 +1,160 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="description" content="Справка по калькулятору финансовой модели розничной сети РФ: инструкции, примеры, формулы, FAQ" />
-  <title>Справка — Финансовая модель розничной сети (РФ)</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справка — Финансовая модель розничной сети (РФ)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
 </head>
-<body class="help-body">
-  <div class="help-container">
-
-    <!-- ================= ШАПКА ================= -->
-    <header class="help-header">
-      <div class="help-header-left">
-        <h1>📊 Справка: Финансовая модель розничной сети (РФ)</h1>
-        <span class="help-subtitle">Инструкция по заполнению, пример расчета и справочник формул</span>
-      </div>
-      <a class="btn btn-outline help-back-btn" href="index.html">← Вернуться в калькулятор</a>
-    </header>
-
-    <!-- ================= НАВИГАЦИЯ ================= -->
-    <nav class="help-toc" aria-label="Содержание справочника">
-      <div class="help-toc-title">📑 Содержание справочника</div>
-      <div class="help-toc-grid">
-        <a class="help-toc-link" href="#sec-who"><span class="help-toc-emoji">🎯</span><span>1. Кому нужен калькулятор</span></a>
-        <a class="help-toc-link" href="#sec-why"><span class="help-toc-emoji">💡</span><span>2. Для чего он нужен</span></a>
-        <a class="help-toc-link" href="#sec-how"><span class="help-toc-emoji">🛠</span><span>3. Пошаговая инструкция</span></a>
-        <a class="help-toc-link" href="#sec-example"><span class="help-toc-emoji">📝</span><span>4. Пример заполнения и разбор итогов</span></a>
-        <a class="help-toc-link" href="#sec-metrics"><span class="help-toc-emoji">📖</span><span>5. Справочник метрик и формул</span></a>
-        <a class="help-toc-link" href="#sec-mistakes"><span class="help-toc-emoji">⚠️</span><span>6. Типичные ошибки</span></a>
-        <a class="help-toc-link" href="#sec-faq"><span class="help-toc-emoji">❓</span><span>7. Частые вопросы (FAQ)</span></a>
-      </div>
-    </nav>
-
-    <!-- ================= 1. КОМУ НУЖЕН ================= -->
-    <section class="help-section" id="sec-who">
-      <h2 class="help-section-title"><span class="help-section-emoji">🎯</span>1. Кому нужен калькулятор</h2>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Собственникам розницы и основателям брендов</h3>
-        <p>Для оценки полных вложений в открытие нового магазина (ремонт, оборудование, закупка товара) и расчета реального срока возврата инвестиций.</p>
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Операционным и коммерческим директорам</h3>
-        <p>Для контроля чистой рентабельности каждой точки, настройки мотивации продавцов от продаж и расчета нагрузки головного офиса на сеть.</p>
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Финансовым менеджерам и бухгалтерам</h3>
-        <p>Для точного моделирования налоговой нагрузки РФ: УСН (6% и 15%), УСН с НДС (5% и 7%), ОСНО (25% прибыль + 20% НДС), НДФЛ и страховых взносов СФР.</p>
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Инвесторам и партнерам по франшизе</h3>
-        <p>Для проверки устойчивости бизнес-плана до подписания договора аренды в торговом центре или стрит-ритейле.</p>
-      </div>
-
-      <a class="help-top-link" href="#top">↑ Вернуться в начало справки</a>
-    </section>
-
-    <!-- ================= 2. ДЛЯ ЧЕГО ================= -->
-    <section class="help-section" id="sec-why">
-      <h2 class="help-section-title"><span class="help-section-emoji">💡</span>2. Для чего он нужен</h2>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Посчитать полные стартовые инвестиции (CAPEX + Товарный запас)</h3>
-        <p>Модель объединяет затраты на ремонт, мебель, ИТ-технику (за вычетом компенсаций от ТЦ) и закупку первичного товарного остатка в валюте закупа (USD, EUR или CNY) по официальному курсу ЦБ РФ.</p>
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Увидеть реальный срок окупаемости с учетом периода разгона (Ramp-up)</h3>
-        <p>Показывает, когда магазин реально выйдет в плюс, если первые 2–6 месяцев выручка составляет 40–85% от плана.</p>
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Определить точку безубыточности всей сети (Розница + Опт − Офис)</h3>
-        <p>Показывает, сколько работающих магазинов нужно, чтобы полностью окупить расходы управляющего офиса с учетом прибыли от оптовых отгрузок.</p>
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Сравнить два сценария («План А» и «План Б»)</h3>
-        <p>Позволяет на одном экране проверить, как изменится прибыль при росте аренды, увеличении сезонных скидок или переходе на УСН с НДС.</p>
-      </div>
-
-      <a class="help-top-link" href="#top">↑ Вернуться в начало справки</a>
-    </section>
-
-    <!-- ================= 3. ПОШАГОВАЯ ИНСТРУКЦИЯ ================= -->
-    <section class="help-section" id="sec-how">
-      <h2 class="help-section-title"><span class="help-section-emoji">🛠</span>3. Пошаговая инструкция</h2>
-
-      <div class="help-alert help-alert-info">
-        <strong>Главное правило:</strong> Вводите свои цифры только в поля с полупрозрачным фоном и рамкой. Все остальные строки (на зелёном фоне и с подсветкой) рассчитываются автоматически по формулам.
-      </div>
-
-      <div class="help-alert help-alert-warn">
-        <strong>Важно про налоговый режим:</strong> при выборе режима в верхней панели ставки <em>НДС</em> и <em>налога бизнеса</em> в Блоке 3 перезаписываются значениями из режима — для обоих сценариев (План А и План Б). Если вы вручную меняли эти ставки, после смены режима их нужно ввести заново. Режим <em>Настраиваемый</em> не перезаписывает ставки — их можно задать вручную, а базу налога (выручка / прибыль) выбрать в карточке «3a. Настраиваемый налоговый режим».
-      </div>
-
-      <div class="help-step">
-        <div class="help-step-number">Шаг 1</div>
-        <div class="help-step-content">
-          <h3 class="help-step-title">Выберите валюту закупа, режим РФ и курс ЦБ</h3>
-          <p>В верхней панели выберите <strong>Валюту закупки товара</strong> (<code>USD</code>, <code>EUR</code> или <code>CNY</code>) и <strong>Налоговый режим (РФ)</strong> — ставки НДС и налога бизнеса подставятся автоматически.</p>
-          <p>Нажмите <code>↻ ЦБ РФ</code> для загрузки официального курса Центробанка или впишите свой плановый курс с учетом банковской комиссии.</p>
-          <p>Если вы ввели курс вручную, он помечается статусом <code>Вручную</code> и не перезаписывается при следующем открытии страницы — но кнопка <code>↻ ЦБ РФ</code> всё равно обновит его.</p>
-        </div>
-      </div>
-
-      <div class="help-step">
-        <div class="help-step-number">Шаг 2</div>
-        <div class="help-step-content">
-          <h3 class="help-step-title">Заполните параметры зала и CAPEX</h3>
-          <p>В <strong>Блоке 1</strong> укажите общую и торговую площадь, плотность выкладки (шт./м²), закупочную цену товара в валюте, стартовую наценку, среднюю скидку и плановую выручку в рублях.</p>
-          <p>В <strong>Блоке 2</strong> впишите затраты на ремонт, торговое оборудование, ИТ-технику и компенсацию от ТЦ (если она предоставляется).</p>
-        </div>
-      </div>
-
-      <div class="help-step">
-        <div class="help-step-number">Шаг 3</div>
-        <div class="help-step-content">
-          <h3 class="help-step-title">Настройте зарплату, налоги, опт и офис</h3>
-          <p>В <strong>Блоке 3</strong> выберите тип зарплаты (<code>На руки</code> или <code>Gross</code>), задайте штат, оклад, бонус продавцов от продаж, ставки НДФЛ (13%) и взносов СФР (30,2%).</p>
-          <p>В <strong>Блоке 4</strong> введите плановую оптовую выручку, наценку опта и ежемесячные расходы управляющего офиса.</p>
-        </div>
-      </div>
-
-      <div class="help-step">
-        <div class="help-step-number">Шаг 4</div>
-        <div class="help-step-content">
-          <h3 class="help-step-title">Оцените разгон и сравните сценарии</h3>
-          <p>В <strong>Блоке 5</strong> выберите длительность периода разгона (0, 2, 3 или 6 месяцев), чтобы увидеть реальную окупаемость.</p>
-          <p>Нажмите <code>Копировать А → Б</code>, измените параметры во вкладке «План Б» и сравните сценарии на графике и в таблице внизу.</p>
-          <p>Нажмите <code>Excel (.xlsx)</code>, чтобы выгрузить полный отчёт из 5 листов: Сводка, P&L, CAPEX и ТЗ, Сравнение А vs Б, Cash Flow 24 мес.</p>
-        </div>
-      </div>
-
-      <a class="help-top-link" href="#top">↑ Вернуться в начало справки</a>
-    </section>
-
-    <!-- ================= 4. ПРИМЕР ЗАПОЛНЕНИЯ ================= -->
-    <section class="help-section" id="sec-example">
-      <h2 class="help-section-title"><span class="help-section-emoji">📝</span>4. Пример заполнения и разбор итогов</h2>
-
-      <div class="help-alert help-alert-info">
-        Разберем заполнение модели на реальном примере розничного магазина одежды площадью <strong>160 м²</strong> в России (режим <strong>УСН Доходы 6%</strong>, без НДС, закупка в USD по курсу <code>92 ₽</code>):
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Что вписываем в Блок 1 (Помещение и товар)</h3>
-        <ul>
-          <li><strong>Общая / торговая площадь:</strong> <code>160 м²</code> / <code>130 м²</code> (30 м² отведено под подсобку и примерочные).</li>
-          <li><strong>Выкладка и склад:</strong> <code>13 шт./м²</code> и <code>20%</code> запас на складе. Калькулятор сам посчитает объем закупки: <strong>1 690 шт.</strong> в зал + <strong>338 шт.</strong> на склад = 2 028 единиц.</li>
-          <li><strong>Цена и наценка:</strong> закупка <code>31 USD</code>, стартовая наценка <code>110%</code>, средняя сезонная скидка <code>10%</code>. Эффективная наценка составит 89,0%.</li>
-          <li><strong>Плановая выручка:</strong> <code>3 690 000 ₽/мес.</code></li>
-        </ul>
-      </div>
-
-      <div class="help-card">
-        <h3 class="help-card-title">Что вписываем в Блоки 2, 3 и 4 (Затраты и сеть)</h3>
-        <ul>
-          <li><strong>CAPEX (Блок 2):</strong> СМР <code>40 000 ₽</code>, свет <code>400 000 ₽</code>, вывеска <code>100 000 ₽</code>, торговое оборудование <code>1 000 000 ₽</code>, манекены, антикражка, вешалки, ВИК и ИТ-блок (<code>140 000 ₽</code>). Итого ремонт и техника: <strong>2 170 000 ₽</strong>.</li>
-          <li><strong>Расходы магазина (Блок 3):</strong> <code>4 продавца</code> с окладом <code>75 000 ₽</code> на руки + бонус <code>2%</code> от продаж, НДФЛ <code>13%</code>, взносы СФР <code>30,2%</code>, аренда <code>450 000 ₽</code>, эквайринг <code>1,5%</code>.</li>
-          <li><strong>Опт и офис (Блок 4):</strong> оптовая выручка <code>1 500 000 ₽</code> с наценкой <code>25%</code>, расходы управляющего офиса — <code>1 200 000 ₽/мес.</code></li>
-        </ul>
-      </div>
-
-      <div class="help-card help-card-highlight">
-        <h3 class="help-card-title">🔍 На какие 5 цифр смотреть в итоге и как их понимать:</h3>
-        <ol class="help-numbered">
-          <li>
-            <strong>Общие инвестиции (CAPEX + ТЗ) ≈ 7,95 млн ₽:</strong> это полная сумма, которая должна быть на счете до открытия (<code>2,17 млн ₽</code> на ремонт и оборудование + <code>5,78 млн ₽</code> на закупку 2 028 единиц товара).
-          </li>
-          <li>
-            <strong>Чистая прибыль магазина и NPM:</strong> для товарного ритейла здоровой считается чистая рентабельность от <mark>10% до 18%</mark>. Если показатель ниже 7%, магазин слишком чувствителен к падению трафика.
-          </li>
-          <li>
-            <strong>Точка безубыточности (BEP) и Запас прочности:</strong> показывает минимальную выручку с чеков, ниже которой точка уходит в минус. Запас прочности выше <mark>25–30%</mark> означает устойчивую модель.
-          </li>
-          <li>
-            <strong>Реальная окупаемость (с разгоном 3 мес.):</strong> ориентируйтесь именно на нее — она учитывает, что первые месяцы магазин работает вполсилы и возвращает вложения на 2–4 месяца дольше идеального расчета.
-          </li>
-          <li>
-            <strong>Магазинов для окупаемости офиса:</strong> если цифра равна <code>3 маг.</code>, значит первые 3 магазина будут работать только на покрытие затрат головного офиса, а чистая прибыль сети начнет накапливаться с открытия 4-й точки.
-          </li>
-        </ol>
-      </div>
-
-      <a class="help-top-link" href="#top">↑ Вернуться в начало справки</a>
-    </section>
-
-    <!-- ================= 5. СПРАВОЧНИК МЕТРИК ================= -->
-    <section class="help-section" id="sec-metrics">
-      <h2 class="help-section-title"><span class="help-section-emoji">📖</span>5. Справочник метрик и формул</h2>
-      <p class="help-lead">Все ключевые показатели российской модели сгруппированы в карточки с формулой расчета и экономическим смыслом:</p>
-
-      <div class="help-metrics-grid">
-        <div class="help-metric">
-          <div class="help-metric-name">Товарный запас (ТЗ)</div>
-          <code class="help-formula">(Площадь зала × Плотность × (1 + % склада)) × Цена ед. (валюта) × Курс ЦБ</code>
-          <p>Объем замороженных средств в рублях на первичную закупку товара в USD, EUR или CNY для зала и склада.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Эффективная наценка</div>
-          <code class="help-formula">(1 + Стартовая наценка) × (1 − Средняя скидка) − 1</code>
-          <p>Реальная средняя наценка за сезон с учетом распродаж, акций и бонусных списаний.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Выручка без НДС (Net Revenue)</div>
-          <code class="help-formula">Выручка с чеков / (1 + Ставка НДС)</code>
-          <p>Чистая выручка магазина, от которой считаются валовая прибыль, УСН и налог на прибыль.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">НДС к уплате</div>
-          <code class="help-formula">Исходящий НДС − Входящий НДС (ОСНО) или % с выручки (УСН НДС 5%/7%)</code>
-          <p>При ОСНО (20%) принимается к вычету входной НДС с закупки, при льготном УСН НДС (5%/7%) налог берется с оборота.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Себестоимость (COGS)</div>
-          <code class="help-formula">Выручка без НДС / (1 + Эффективная наценка)</code>
-          <p>Закупочная стоимость товаров, проданных магазином за отчетный месяц.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Валовая маржа (GMR)</div>
-          <code class="help-formula">(Выручка без НДС − Себестоимость) / Выручка без НДС</code>
-          <p>Доля валовой прибыли в выручке. Показывает запас прочности для покрытия аренды и ФОТ.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Начисленный ФОТ (Gross) и НДФЛ</div>
-          <code class="help-formula">Если «На руки»: ФОТ Gross = (Оклады + Бонус) / (1 − % НДФЛ)</code>
-          <p>Калькулятор автоматически начисляет НДФЛ (13%) сверху при вводе зарплаты «на руки» или удерживает из Gross.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Страховые взносы СФР</div>
-          <code class="help-formula">ФОТ Gross × Ставка СФР (ПФР + ФСС + ОМС + травматизм)</code>
-          <p>Обязательные отчисления работодателя с начисленной зарплаты и премии продавцов (базовый тариф РФ — 30,2%).</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">EBITDA и OPM</div>
-          <code class="help-formula">EBITDA = Валовая прибыль − OPEX; OPM = EBITDA / Выручка без НДС</code>
-          <p>Операционная прибыль магазина до вычета амортизации оборудования и налога бизнеса.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Чистая прибыль и NPM</div>
-          <code class="help-formula">Чистая прибыль = EBITDA − Амортизация − Налог бизнеса (УСН / ОСНО)</code>
-          <p>Итоговый финансовый результат работы одного магазина за месяц после всех налогов и взносов.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Точка безубыточности (BEP)</div>
-          <code class="help-formula">(Постоянный OPEX + Амортизация) / Маржинальный коэффициент</code>
-          <p>Минимальная месячная выручка с чеков, при которой магазин покрывает все расходы и выходит в ноль.</p>
-        </div>
-
-        <div class="help-metric">
-          <div class="help-metric-name">Окупаемость и Безубыточность сети</div>
-          <code class="help-formula">Окупаемость: Накопленный CF ≥ Инвестиции; Сеть: ⌈(Офис − Опт) / Прибыль маг.⌉</code>
-          <p>Реальный срок возврата вложений с учетом разгона и число магазинов для покрытия расходов головного офиса.</p>
-        </div>
-      </div>
-
-      <a class="help-top-link" href="#top">↑ Вернуться в начало справки</a>
-    </section>
-
-    <!-- ================= 6. ТИПИЧНЫЕ ОШИБКИ ================= -->
-    <section class="help-section" id="sec-mistakes">
-      <h2 class="help-section-title"><span class="help-section-emoji">⚠️</span>6. Типичные ошибки при расчете магазина</h2>
-
-      <div class="help-mistake">
-        <div class="help-mistake-num">1</div>
-        <div class="help-mistake-content">
-          <h3 class="help-mistake-title">Расчет закупки строго по курсу ЦБ РФ без учета банковской комиссии</h3>
-          <p>Официальный курс ЦБ РФ (<code>USD</code>, <code>EUR</code>, <code>CNY</code>) удобен как базовый ориентир, но при покупке валюты или оплате инвойсов банк и платежные агенты берут комиссию 1,5–4%. Рекомендуется вручную закладывать в курс небольшой запас.</p>
-        </div>
-      </div>
-
-      <div class="help-mistake">
-        <div class="help-mistake-num">2</div>
-        <div class="help-mistake-content">
-          <h3 class="help-mistake-title">Расчет прибыли по стартовой наценке без учета распродаж</h3>
-          <p>В товарном ритейле стартовая наценка 110% никогда не сохраняется на весь объем коллекции. Скидка 10–15% к концу сезона снижает эффективную наценку со 110% до 78–89% — обязательно закладывайте средний процент уценки.</p>
-        </div>
-      </div>
-
-      <div class="help-mistake">
-        <div class="help-mistake-num">3</div>
-        <div class="help-mistake-content">
-          <h3 class="help-mistake-title">Ожидание 100% плановой выручки с первого дня</h3>
-          <p>Новому магазину нужно 2–6 месяцев на наработку трафика. Без учета периода разгона (Ramp-up) реальный срок окупаемости оказывается на 3–5 месяцев дольше идеального.</p>
-        </div>
-      </div>
-
-      <div class="help-mistake">
-        <div class="help-mistake-num">4</div>
-        <div class="help-mistake-content">
-          <h3 class="help-mistake-title">Путаница между зарплатой «на руки» и ФОТ по договору (Gross)</h3>
-          <p>Если пообещать продавцу 75 000 ₽ «на руки», реальные расходы магазина с учетом начисленного сверху НДФЛ (13%) и страховых взносов СФР (30,2%) составят <strong>112 241 ₽</strong>. Всегда проверяйте выбранный переключатель типа зарплаты в Блоке 3.</p>
-        </div>
-      </div>
-
-      <div class="help-mistake">
-        <div class="help-mistake-num">5</div>
-        <div class="help-mistake-content">
-          <h3 class="help-mistake-title">Игнорирование расходов управляющего офиса</h3>
-          <p>Один магазин может показывать отличную прибыль, но сеть из 2–3 точек будет работать в минус из-за расходов на склад, бухгалтерию и офис. Всегда проверяйте точку безубыточности всей сети в Блоке 4.</p>
-        </div>
-      </div>
-
-      <div class="help-mistake">
-        <div class="help-mistake-num">6</div>
-        <div class="help-mistake-content">
-          <h3 class="help-mistake-title">Настраиваемый режим: забыли выбрать базу налога</h3>
-          <p>В режиме <code>Настраиваемый</code> ставки НДС и налога бизнеса не перезаписываются автоматически. Базу налога (выручка / прибыль) нужно выбрать в карточке «3a. Настраиваемый налоговый режим» — по умолчанию считается от прибыли. Если нужна модель «налог с выручки» (как УСН 6%) — переключите базу на «От выручки» или выберите готовый режим.</p>
-        </div>
-      </div>
-
-      <a class="help-top-link" href="#top">↑ Вернуться в начало справки</a>
-    </section>
-
-    <!-- ================= 7. FAQ ================= -->
-    <section class="help-section" id="sec-faq">
-      <h2 class="help-section-title"><span class="help-section-emoji">❓</span>7. Частые вопросы (FAQ)</h2>
-
-      <details class="help-faq">
-        <summary>Сохраняются ли введенные мной данные при обновлении страницы?</summary>
-        <div class="help-faq-content">
-          <p>Да. Все изменения в «Плане А» и «Плане Б», выбранная валюта закупки, налоговый режим и курсы валют автоматически сохраняются в локальном хранилище вашего браузера (<code>localStorage</code>). Чтобы вернуться к исходному примеру, нажмите кнопку «Демо-данные».</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Откуда загружаются курсы валют и как сменить валюту закупки?</summary>
-        <div class="help-faq-content">
-          <p>При открытии страницы или нажатии кнопки <code>↻ ЦБ РФ</code> калькулятор запрашивает официальный JSON-фид Центробанка (<code>cbr-xml-daily.ru</code>) и подставляет курсы USD, EUR и CNY. Если вы ввели курс вручную, он помечается статусом <code>Вручную</code>. При следующем открытии страницы ручной курс не перезаписывается автоматически — но кнопка <code>↻ ЦБ РФ</code> всё равно обновит его по вашему явному нажатию. Смена валюты закупки пересчитывает закупочную цену единицы товара в обоих сценариях пропорционально изменению курса.</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Почему при смене налогового режима пропали мои ручные ставки НДС и налога?</summary>
-        <div class="help-faq-content">
-          <p>Это ожидаемое поведение: каждый готовый режим РФ (<code>УСН 6%</code>, <code>УСН 6% + НДС 5%</code>, <code>ОСНО 25% + НДС 20%</code> и т.д.) диктует свои ставки. При выборе режима калькулятор перезаписывает <code>НДС</code> и <code>налог бизнеса</code> в обоих сценариях значениями из режима. Если вам нужны нестандартные ставки — выберите режим <code>Настраиваемый</code> и задайте их вручную (базу налога выберите в карточке «3a»).</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Что означает «Реальная окупаемость» и чем она отличается от «Окупаемости без разгона»?</summary>
-        <div class="help-faq-content">
-          <p>Окупаемость без разгона (ideal) — это простой расчёт: общие инвестиции делятся на среднемесячный денежный поток при 100% загрузке. Реальная окупаемость учитывает период разгона (Ramp-up): первые 2–6 месяцев магазин работает на 40–95% от плана, поэтому накопленный денежный поток выходит в ноль позже. Ориентируйтесь именно на реальную цифру.</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Как считается «Магазинов для окупаемости офиса»?</summary>
-        <div class="help-faq-content">
-          <p>Берётся требуемая прибыль от розницы (<code>расходы офиса − чистая прибыль опта</code>) и делится на чистую прибыль одного магазина, результат округляется вверх. Если опт уже покрывает офис — показатель будет <code>0</code>. Если магазин убыточен, а офис нужно покрывать — показывается <code>Не окупается</code>.</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Можно ли распечатать или сохранить отчёт в PDF?</summary>
-        <div class="help-faq-content">
-          <p>Да. Нажмите «Печать / PDF» в верхней панели калькулятора. В режиме печати скрываются панель управления, вкладки и подсказки, а все три нижние подвкладки (Сравнение, График, Cash Flow) выводятся подряд — так отчёт получается полным. Для сохранения в PDF выберите в диалоге печати «Сохранить как PDF».</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Как выгрузить отчёт в Excel?</summary>
-        <div class="help-faq-content">
-          <p>Нажмите «Excel (.xlsx)» в верхней панели — скачается файл из 5 листов: Сводка (ключевые KPI), P&L магазина (полный отчёт о прибылях и убытках), CAPEX и ТЗ (детализация инвестиций и товарного запаса), Сравнение А vs Б (таблица с разницей), Cash Flow 24 мес. (помесячная динамика). Числовые ячейки отформатированы с разделителями тысяч и процентами. Если библиотека SheetJS недоступна (офлайн), скачается CSV с теми же данными.</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Куда сбрасываются данные по кнопке «Очистить»?</summary>
-        <div class="help-faq-content">
-          <p>Кнопка «Очистить» обнуляет все числовые поля только активного сценария (План А или План Б), кроме служебных: тип зарплаты сбрасывается в <code>На руки</code>, срок амортизации — в <code>24 мес.</code>, количество магазинов — в <code>1</code>, база налога custom — в <code>От прибыли</code>. Второй сценарий и выбранные курсы валют не затрагиваются. Чтобы вернуть всё к демо-примеру — нажмите «Демо-данные».</p>
-        </div>
-      </details>
-
-      <details class="help-faq">
-        <summary>Насколько точны расчёты налогов РФ?</summary>
-        <div class="help-faq-content">
-          <p>Модель учитывает базовые ставки: УСН 6% (от выручки), УСН 15% (от прибыли), УСН + НДС 5%/7% (с оборота), ОСНО 25% (от прибыли) + НДС 20% (с вычетом входного), НДФЛ 13%, взносы СФР 30,2%. Это упрощённая модель: она не учитывает прогрессивную шкалу НДФЛ, лимиты по взносам, региональные льготы и пониженные тарифы МСП. Для точного налогового планирования сверьтесь с бухгалтером.</p>
-        </div>
-      </details>
-
-      <a class="help-top-link" href="#top">↑ Вернуться в начало справки</a>
-    </section>
-
-    <!-- ================= ПОДВАЛ ================= -->
-    <footer class="help-footer">
-      <a class="btn btn-primary" href="index.html">← Вернуться в калькулятор</a>
-      <a class="help-top-link" href="#top">↑ Наверх</a>
-    </footer>
-
-  </div>
-
-  <script>
-    // Плавная прокрутка по якорям + обновление URL
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          history.replaceState(null, '', this.getAttribute('href'));
-        }
-      });
-    });
-  </script>
+<body>
+
+    <!-- Живой фон -->
+    <div class="bg-blobs">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="blob blob--3"></div>
+    </div>
+
+    <div class="container">
+        
+        <header class="topbar" style="margin-bottom: 20px;">
+            <div class="title-group">
+                <h1>📊 Справка: Финансовая модель розничной сети</h1>
+            </div>
+            <a href="index.html" class="btn-link">← Вернуться в калькулятор</a>
+        </header>
+
+        <section class="card" style="margin-bottom: 20px; max-width: 900px; margin-left: auto; margin-right: auto;">
+            <h2 style="text-align: center; border: none; margin-bottom: 20px;">Инструкция по заполнению, пример расчета и справочник формул</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px;">
+                <a href="#sec-who" class="btn-link">🎯 Кому нужен</a>
+                <a href="#sec-how" class="btn-link">🛠 Инструкция</a>
+                <a href="#sec-example" class="btn-link">📝 Пример</a>
+                <a href="#sec-metrics" class="btn-link">📖 Формулы</a>
+                <a href="#sec-faq" class="btn-link">❓ FAQ</a>
+            </div>
+
+            <article id="sec-who">
+                <h2>🎯 1. Кому нужен калькулятор</h2>
+                <ul style="list-style: none; padding: 0; display: grid; gap: 15px;">
+                    <li style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                        <strong style="color: var(--accent-2);">Собственникам розницы:</strong> Для оценки полных вложений в открытие нового магазина (ремонт, оборудование, закупка товара) и расчета реального срока возврата инвестиций.
+                    </li>
+                    <li style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                        <strong style="color: var(--accent-2);">Операционным директорам:</strong> Для контроля чистой рентабельности каждой точки, настройки мотивации продавцов от продаж и расчета нагрузки головного офиса на сеть.
+                    </li>
+                    <li style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border: 1px solid var(--glass-border);">
+                        <strong style="color: var(--accent-2);">Финансовым менеджерам:</strong> Для точного моделирования налоговой нагрузки РФ: УСН (6% и 15%), УСН с НДС (5% и 7%), ОСНО (25% прибыль + 20% НДС), НДФЛ и страховых взносов СФР.
+                    </li>
+                </ul>
+            </article>
+
+            <hr style="border-color: var(--glass-border); margin: 30px 0;">
+
+            <article id="sec-how">
+                <h2>🛠 3. Пошаговая инструкция</h2>
+                <p><strong>Главное правило:</strong> Вводите свои цифры только в поля с рамкой. Все остальные строки рассчитываются автоматически.</p>
+                
+                <div style="margin-top: 20px; display: grid; gap: 15px;">
+                    <div>
+                        <h3 style="color: var(--accent-2); font-size: 14px;">Шаг 1. Настройка валюты и налогов</h3>
+                        <p style="font-size: 12.5px; color: var(--text-dim);">В верхней панели выберите Валюту закупки товара (USD, EUR или CNY) и Налоговый режим. Нажмите «↻ ЦБ РФ» для загрузки актуальных курсов.</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--accent-2); font-size: 14px;">Шаг 2. Помещение и CAPEX</h3>
+                        <p style="font-size: 12.5px; color: var(--text-dim);">В Блоке 1 укажите площадь, плотность выкладки и плановую выручку. В Блоке 2 детализируйте затраты на ремонт, мебель и ИТ-технику.</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--accent-2); font-size: 14px;">Шаг 3. ФОТ, Опт и Офис</h3>
+                        <p style="font-size: 12.5px; color: var(--text-dim);">В Блоке 3 настройте зарплату (Net/Gross) и бонусы. В Блоке 4 укажите расходы управляющего офиса и параметры оптовых продаж.</p>
+                    </div>
+                </div>
+            </article>
+
+            <hr style="border-color: var(--glass-border); margin: 30px 0;">
+
+            <article id="sec-example">
+                <h2>📝 4. Пример заполнения</h2>
+                <p>Разберем пример магазина одежды 160 м² (УСН 6%, закупка в USD):</p>
+                <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; border: 1px solid var(--glass-border); font-size: 12.5px;">
+                    <p><strong>Что вписываем:</strong></p>
+                    <ul style="padding-left: 20px; margin: 10px 0;">
+                        <li>Площадь: 160 м² (общая) / 130 м² (торговая).</li>
+                        <li>Закупка: 31 USD, наценка 110%, скидка 10%.</li>
+                        <li>CAPEX: 2.17 млн ₽ (ремонт + оборудование).</li>
+                        <li>ФОТ: 4 продавца по 75 000 ₽ на руки + 2% бонус.</li>
+                    </ul>
+                    <p><strong>На что смотреть в итоге:</strong></p>
+                    <ol style="padding-left: 20px; margin: 10px 0;">
+                        <li><strong>Общие инвестиции:</strong> ~7.95 млн ₽ (включая товарный запас).</li>
+                        <li><strong>NPM (Чистая рентабельность):</strong> Здоровый показатель для ритейла 10–18%.</li>
+                        <li><strong>Магазинов для окупаемости офиса:</strong> Если цифра равна 3, значит первые 3 точки работают только на покрытие расходов штаб-квартиры.</li>
+                    </ol>
+                </div>
+            </article>
+
+            <hr style="border-color: var(--glass-border); margin: 30px 0;">
+
+            <article id="sec-metrics">
+                <h2>📖 5. Справочник метрик</h2>
+                <table class="compare-table" style="min-width: auto;">
+                    <thead>
+                        <tr>
+                            <th>Метрика</th>
+                            <th>Формула / Смысл</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Эффективная наценка</td>
+                            <td>(1 + Стартовая наценка) × (1 − Скидка) − 1. Реальная маржа за сезон.</td>
+                        </tr>
+                        <tr>
+                            <td>Выручка без НДС</td>
+                            <td>Выручка с чеков / (1 + Ставка НДС). База для расчета налога.</td>
+                        </tr>
+                        <tr>
+                            <td>EBITDA</td>
+                            <td>Операционная прибыль до амортизации и налогов бизнеса.</td>
+                        </tr>
+                        <tr>
+                            <td>BEP (Точка безубыточности)</td>
+                            <td>Минимальная выручка, при которой магазин покрывает все расходы.</td>
+                        </tr>
+                        <tr>
+                            <td>Реальная окупаемость</td>
+                            <td>Срок возврата инвестиций с учетом периода разгона (Ramp-up).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <hr style="border-color: var(--glass-border); margin: 30px 0;">
+
+            <article id="sec-faq">
+                <h2>❓ 7. Частые вопросы (FAQ)</h2>
+                <details style="margin-bottom: 10px; border: 1px solid var(--glass-border); border-radius: 8px; padding: 10px;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--accent-2);">Сохраняются ли данные?</summary>
+                    <p style="margin-top: 10px; font-size: 12.5px; color: var(--text-dim);">Да, все изменения сохраняются в браузере (localStorage). Чтобы сбросить всё к заводским настройкам, нажмите кнопку «Демо-данные».</p>
+                </details>
+                <details style="margin-bottom: 10px; border: 1px solid var(--glass-border); border-radius: 8px; padding: 10px;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--accent-2);">Как считается «Магазинов для окупаемости офиса»?</summary>
+                    <p style="margin-top: 10px; font-size: 12.5px; color: var(--text-dim);">Берётся требуемая прибыль от розницы (расходы офиса минус чистая прибыль опта) и делится на чистую прибыль одного магазина.</p>
+                </details>
+                <details style="margin-bottom: 10px; border: 1px solid var(--glass-border); border-radius: 8px; padding: 10px;">
+                    <summary style="cursor: pointer; font-weight: 600; color: var(--accent-2);">Можно ли сохранить отчет?</summary>
+                    <p style="margin-top: 10px; font-size: 12.5px; color: var(--text-dim);">Да, используйте кнопки «Excel (.xlsx)» для полной выгрузки или «Печать / PDF» для сохранения в документ.</p>
+                </details>
+            </article>
+
+        </section>
+
+        <footer style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 12px;">
+            Разработано с ❤️ для предпринимателей и финансовых аналитиков.
+        </footer>
+
+    </div>
 </body>
 </html>
