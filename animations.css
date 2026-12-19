@@ -1,0 +1,84 @@
+/* ===== Плавное появление блоков при загрузке ===== */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+.topbar          { animation: fadeUp 0.7s ease-out both; }
+.kpi-strip       { animation: fadeUp 0.7s ease-out 0.10s both; }
+.structure-card  { animation: fadeUp 0.7s ease-out 0.20s both; }
+.grid            { animation: fadeUp 0.7s ease-out 0.30s both; }
+/* Колонка 1: Юнит-экономика + Операционные допущения */
+.col:nth-child(1) .card:nth-child(1) { animation: fadeUp 0.7s ease-out 0.30s both; }
+.col:nth-child(1) .card:nth-child(2) { animation: fadeUp 0.7s ease-out 0.45s both; }
+/* Колонка 2: P&L */
+.col:nth-child(2) .card:nth-child(1) { animation: fadeUp 0.7s ease-out 0.35s both; }
+/* Колонка 3: Маркетинг + Рентабельность */
+.col:nth-child(3) .card:nth-child(1) { animation: fadeUp 0.7s ease-out 0.40s both; }
+.col:nth-child(3) .card:nth-child(2) { animation: fadeUp 0.7s ease-out 0.55s both; }
+/* Блок сравнения сценариев */
+.grid + .card { animation: fadeUp 0.7s ease-out 0.60s both; }
+/* ===== Плавающие пятна фона ===== */
+@keyframes blobFloat {
+0%   { transform: translate(0, 0) scale(1); }
+33%  { transform: translate(60px, -40px) scale(1.15); }
+66%  { transform: translate(-40px, 50px) scale(0.9); }
+100% { transform: translate(0, 0) scale(1); }
+}
+.blob--1 { animation: blobFloat 18s ease-in-out infinite; }
+.blob--2 { animation: blobFloat 22s ease-in-out infinite reverse; }
+.blob--3 { animation: blobFloat 26s ease-in-out infinite 4s; }
+/* ===== Переливающийся градиент ===== */
+@keyframes gradientShift {
+0%   { background-position: 0% 50%; }
+50%  { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+/* ===== Блик по карточкам при наведении ===== */
+@keyframes shine {
+from { left: -120%; }
+to   { left: 120%; }
+}
+.card::after {
+content: "";
+position: absolute;
+top: 0;
+left: -120%;
+width: 60%;
+height: 100%;
+background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+transform: skewX(-20deg);
+pointer-events: none;
+}
+.card:hover::after { animation: shine 0.9s ease forwards; }
+/* ===== Мягкое свечение KPI-карточек ===== */
+@keyframes kpiGlow {
+0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); }
+50%      { box-shadow: 0 8px 40px rgba(124, 108, 255, 0.25); }
+}
+.kpi-card {
+animation: fadeUp 0.7s ease-out both, kpiGlow 4s ease-in-out infinite;
+}
+.kpi-card:nth-child(1) { animation-delay: 0.10s, 0s; }
+.kpi-card:nth-child(2) { animation-delay: 0.18s, 1s; }
+.kpi-card:nth-child(3) { animation-delay: 0.26s, 2s; }
+.kpi-card:nth-child(4) { animation-delay: 0.34s, 3s; }
+/* ===== Пульсация «выгодных» строк ===== */
+@keyframes pulse {
+0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.35); }
+50%      { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+}
+.row.highlight:not(.negative) {
+animation: pulse 3s ease-in-out infinite;
+}
+/* ===== Отключаем блик на мобильных (там нет hover) ===== */
+@media (hover: none) {
+.card::after { display: none; }
+}
+/* ===== Уважение к пользователям с отключённой анимацией ===== */
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
