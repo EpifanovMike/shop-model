@@ -359,4 +359,157 @@ function renderComparisonTable(a, b) {
         { l: 'Чистая прибыль магазина', va: a.netProfit, vb: b.netProfit, t: 'money', accent: true },
         { l: 'Рентабельность (NPM)', va: a.npm, vb: b.npm, t: 'pct' },
         { l: 'Общие инвестиции', va: a.totalInvestment, vb: b.totalInvestment, t: 'money' },
-        { l: 'Окупаемость (реальная)', va: a.paybackReal
+        { l: 'Окупаемость (реальная)', va: a.paybackReal, vb: b.paybackReal, t: 'months' },
+        { l: 'Прибыль всей сети', va: a.totalNetworkProfit, vb: b.totalNetworkProfit, t: 'money', accent: true }
+    ];
+
+    tbody.innerHTML = rows.map(r => {
+        const diff = r.vb - r.va;
+        let fmtDiff = '';
+        if (r.t === 'money') fmtDiff = (diff > 0 ? '+' : '') + fmtRub(diff);
+        else if (r.t === 'pct') fmtDiff = (diff > 0 ? '+' : '') + (diff * 100).toFixed(2).replace('.', ',') + ' п.п.';
+        else fmtDiff = (diff > 0 ? '+' : '') + diff.toFixed(1).replace('.', ',') + ' мес.';
+        
+        const cls = diff > 0 ? 'positive-text' : (diff < 0 ? 'negative-text' : '');
+        return `<tr class="${r.accent ? 'highlight' : ''}">
+            <td>${r.l}</td>
+            <td>${r.t === 'money' ? fmtRub(r.va) : (r.t === 'pct' ? fmtPct(r.va, 2) : fmtMonths(r.va))}</td>
+            <td>${r.t === 'money' ? fmtRub(r.vb) : (r.t === 'pct' ? fmtPct(r.vb, 2) : fmtMonths(r.vb))}</td>
+            <td class="${cls}">${fmtDiff}</td>
+        </tr>`;
+    }).join('');
+}
+
+function renderCashflowTable(cfList) {
+    const tbody = document.getElementById('cashflowTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = cfList.map(item => `
+        <tr>
+            <td>${item.month}</td>
+            <td>${item.loadPct}%</td>
+            <td>${fmtRub(item.revenue)}</td>
+            <td>${fmtRub(item.vat)}</td>
+            <td>${fmtRub(item.cogs)}</td>
+            <td>${fmtRub(item.opex)}</td>
+            <td>${fmtRub(item.tax)}</td>
+            <td class="${item.cf >= 0 ? 'positive-text' : 'negative-text'}">${fmtRub(item.cf)}</td>
+            <td class="${item.cumulative >= 0 ? 'positive-text' : 'negative-text'}">${fmtRub(item.cumulative)}</td>
+        </tr>
+    `).join('');
+}
+
+/* ---------- Экспорт в Excel ---------- */
+function exportToExcel() {
+    if (typeof XLSX === 'undefined') { alert('Библиотека SheetJS не загружена'); return; }
+    
+    const resA = calculateScenario(state.scenarios.A, state.buyCurrency, state.taxRegime, state.rates);
+    const resB = calculateScenario(state.scenarios.B, state.buyCurrency, state.taxRegime, state.rates);
+    const wb = XLSX.utils.book_new();
+    
+    // Лист Сравнение
+    const cmpData = [
+        ['Показатель', 'План А', 'План Б', 'Разница'],
+        ['Выручка', resA.monthlyRevenue, resB.monthlyRevenue, resB.monthlyRevenue - resA.monthlyRevenue],
+        ['Чистая прибыль', resA.netProfit, resB.netProfit, resB.netProfit - resA.netProfit],
+        ['Окупаемость (мес)', resA.paybackReal, resB.paybackReal, resB.paybackReal - resA.paybackReal]
+    ];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cmpData), 'Сравнение');
+    
+    // Лист P&L План А
+    const pnlData = [
+        ['Отчет P&L (План А)', 'Значение'],
+        ['Выручка', resA.monthlyRevenue],
+        ['Себестоимость', resA.cogs],
+        ['EBITDA', resA.ebitda],
+        ['Чистая прибыль', resA.netProfit]
+    ];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(pnlData), 'P&L План А');
+
+    XLSX.writeFile(wb, 'FinModel_Glass.xlsx');
+}
+
+/* ---------- Инициализация событий ---------- */
+function bindEvents() {
+    document.querySelectorAll('[data-field]').forEach(el => {
+        const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(eventName, () => {
+            const key = el.getAttribute('data-field');
+            const val = el.type === 'number' ? Number(el.value) : el.value;
+            state.scenarios[state.activeScenario][key] = val;
+            saveState();
+            renderAll();
+        });
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            state.activeScenario = btn.dataset.scenario;
+            syncInputsFromState();
+            saveState();
+            renderAll();
+        });
+    });
+
+    // ИСПРАВЛЕНО: правильный ID кнопки копирования
+    document.getElementById('btn-copy-ab').addEventListener('click', () => {
+        state.scenarios.B = JSON.parse(JSON.stringify(state.scenarios.A));
+        state.activeScenario = 'B';
+        syncInputsFromState();
+        saveState();
+        renderAll();
+    });
+
+    document.getElementById('fetchRatesBtn').addEventListener('click', fetchCbrRates);
+    
+    ['USD', 'EUR', 'CNY'].forEach(curr => {
+        document.getElementById('rate' + curr).addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            if (isFinite(val) && val > 0) {
+                state.rates[curr] = val;
+                state.ratesSource = 'manual';
+                saveState();
+                renderAll();
+            }
+        });
+    });
+
+    document.getElementById('buyCurrencySelect').addEventListener('change', (e) => {
+        state.buyCurrency = e.target.value;
+        syncInputsFromState();
+        saveState();
+        renderAll();
+    });
+
+    document.getElementById('taxRegimeSelect').addEventListener('change', (e) => {
+        state.taxRegime = e.target.value;
+        const cfg = TAX_REGIMES_RU[state.taxRegime];
+        if (cfg && !cfg.custom) {
+            ['A', 'B'].forEach(sc => {
+                state.scenarios[sc].businessTaxPct = cfg.businessTaxPct;
+                state.scenarios[sc].vatPct = cfg.vatPct;
+            });
+        }
+        syncInputsFromState();
+        saveState();
+        renderAll();
+    });
+
+    document.getElementById('exportExcelBtn').addEventListener('click', exportToExcel);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const restored = loadState();
+    if (!restored) initDefaultScenarios();
+    
+    const statusEl = document.getElementById('ratesStatus');
+    if (statusEl) {
+        if (state.ratesSource === 'cbr') statusEl.textContent = 'ЦБ РФ';
+        else if (state.ratesSource === 'manual') statusEl.textContent = 'Вручную';
+        else statusEl.textContent = 'Базовые';
+    }
+
+    syncInputsFromState();
+    bindEvents();
+    renderAll();
+});
