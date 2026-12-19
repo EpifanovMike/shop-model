@@ -1,11 +1,9 @@
 /* =========================================================
-   app.js — Финансовая модель розничной сети (РФ)
-   Часть 1: Справочники, state, тема
-   ========================================================= */
+app.js — Финансовая модель розничной сети (РФ)
+Стиль: Liquid Glass (Glassmorphism) — единая тема
+========================================================= */
 
 const STORAGE_KEY = 'retail_finmodel_ru_v1';
-const THEME_KEY = 'retail_finmodel_theme';
-
 const BUY_CURRENCIES = {
   USD: { code: 'USD', symbol: '$', defaultRate: 92.0 },
   EUR: { code: 'EUR', symbol: '€', defaultRate: 100.0 },
@@ -99,7 +97,6 @@ function getBaseDemoScenario() {
     markupPct: 110,
     discountPct: 10,
     monthlyRevenue: 3690000,
-
     // CAPEX (итого 2 170 000 руб. с детализацией ИТ 140 000 руб.)
     capexSmr: 40000,
     capexLight: 400000,
@@ -110,7 +107,6 @@ function getBaseDemoScenario() {
     capexAntitheft: 50000,
     capexHangers: 120000,
     capexOther: 200000,
-
     itPc: 45000,
     itFr: 35000,
     itScanner: 8000,
@@ -118,12 +114,10 @@ function getBaseDemoScenario() {
     itMfu: 12000,
     itSoft: 12000,
     itConsumables: 6000,
-
     // НДС и налог бизнеса
     vatPct: 0,
     businessTaxPct: 6,
     customTaxBase: 'profit', // 'revenue' | 'profit' — только для custom-режима
-
     // ФОТ, бонус продавцов от продаж, НДФЛ и взносы СФР (ПФР, ФСС, ОМС)
     salaryType: 'net',
     staffCount: 4,
@@ -131,93 +125,30 @@ function getBaseDemoScenario() {
     staffBonusPct: 2,
     ndflPct: 13,
     socialTaxPct: 30.2,
-
     // Прочий OPEX и амортизация
     rentMonthly: 450000,
     logisticsMonthly: 15000,
     acquiringPct: 1.5,
     otherOpexMonthly: 36000,
     amortizationMonths: 24,
-
     // Опт и управляющий офис
     wholesaleRevenue: 1500000,
     wholesaleMarkupPct: 25,
     officeExpenses: 1200000,
     targetStoresCount: 5,
-
     // Период разгона
     rampUpMonths: 3
   };
 }
 
-/* ---------- Тема ---------- */
-function getStoredTheme() {
-  try {
-    const t = localStorage.getItem(THEME_KEY);
-    if (t === 'light' || t === 'dark') return t;
-  } catch (e) {}
-  return null;
-}
-
-function getSystemTheme() {
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
-  }
-  return 'light';
-}
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  const btn = document.getElementById('themeToggleBtn');
-  if (btn) {
-    btn.setAttribute(
-      'aria-label',
-      theme === 'dark' ? 'Переключить на светлую тему' : 'Переключить на тёмную тему'
-    );
-    btn.title = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
-  }
-}
-
-function initTheme() {
-  const stored = getStoredTheme();
-  const initial = stored || getSystemTheme();
-  applyTheme(initial);
-
-  const btn = document.getElementById('themeToggleBtn');
-  if (btn) {
-    btn.addEventListener('click', function () {
-      const current = document.documentElement.getAttribute('data-theme') || getSystemTheme();
-      const next = current === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch (e) {}
-    });
-  }
-
-  // Реакция на системную тему — только если пользователь не выбрал вручную
-  if (window.matchMedia) {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = function () {
-      if (!getStoredTheme()) {
-        applyTheme(getSystemTheme());
-      }
-    };
-    if (mq.addEventListener) mq.addEventListener('change', handler);
-    else if (mq.addListener) mq.addListener(handler);
-  }
-}
-
 /* =========================================================
-   Часть 2: Сценарии, хранилище и курсы ЦБ РФ
-   ========================================================= */
-
+Часть 2: Сценарии, хранилище и курсы ЦБ РФ
+========================================================= */
 function initDefaultScenarios() {
   state.buyCurrency = 'USD';
   state.taxRegime = 'usn6';
   state.ratesSource = 'base';
   state.scenarios.A = getBaseDemoScenario();
-
   // План Б — оптимистичный сценарий (+15% к выручке, −10% к аренде, разгон 2 мес.)
   const planB = Object.assign({}, state.scenarios.A);
   planB.monthlyRevenue = Math.round(planB.monthlyRevenue * 1.15);
@@ -264,17 +195,14 @@ async function fetchCbrRates() {
     statusEl.textContent = 'Загрузка ЦБ...';
     statusEl.classList.remove('ok');
   }
-
   const controller = new AbortController();
   const timeoutId = setTimeout(function () { controller.abort(); }, 8000);
-
   try {
     const cbrUrl = 'https://' + 'www.cbr-xml-daily.ru' + '/daily_json.js';
     const response = await fetch(cbrUrl, { signal: controller.signal });
     clearTimeout(timeoutId);
     if (!response.ok) throw new Error('Ошибка сети ЦБ РФ');
     const json = await response.json();
-
     if (json && json.Valute) {
       if (json.Valute.USD) {
         state.rates.USD = Number((json.Valute.USD.Value / json.Valute.USD.Nominal).toFixed(2));
@@ -285,16 +213,13 @@ async function fetchCbrRates() {
       if (json.Valute.CNY) {
         state.rates.CNY = Number((json.Valute.CNY.Value / json.Valute.CNY.Nominal).toFixed(2));
       }
-
       state.ratesSource = 'cbr';
-
       const inpUsd = document.getElementById('rateUSD');
       const inpEur = document.getElementById('rateEUR');
       const inpCny = document.getElementById('rateCNY');
       if (inpUsd) inpUsd.value = state.rates.USD;
       if (inpEur) inpEur.value = state.rates.EUR;
       if (inpCny) inpCny.value = state.rates.CNY;
-
       if (statusEl) {
         const dateStr = json.Date ? json.Date.slice(0, 10).split('-').reverse().join('.') : 'ОК';
         statusEl.textContent = 'ЦБ РФ (' + dateStr + ')';
@@ -313,9 +238,8 @@ async function fetchCbrRates() {
 }
 
 /* =========================================================
-   Часть 3: Расчетный движок (ТЗ, CAPEX, НДС, ФОТ)
-   ========================================================= */
-
+Часть 3: Расчетный движок (ТЗ, CAPEX, НДС, ФОТ)
+========================================================= */
 function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
   const buyCurrInfo = BUY_CURRENCIES[buyCurrencyCode] || BUY_CURRENCIES.USD;
   const buyRate = Number(rates[buyCurrInfo.code]) || buyCurrInfo.defaultRate;
@@ -334,7 +258,6 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
   const unitsHall = Math.round(areaSales * unitsPerSqm);
   const unitsWarehouse = Math.round(unitsHall * stockWarehousePct);
   const unitsTotal = unitsHall + unitsWarehouse;
-
   const stockTotalBuyCurr = unitsTotal * unitCostBuy;
   const stockTotalRub = stockTotalBuyCurr * buyRate;
 
@@ -374,14 +297,13 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
     vatPct === 0
       ? 'none'
       : regimeCfg && regimeCfg.vatMode && regimeCfg.vatMode !== 'none'
-      ? regimeCfg.vatMode
-      : vatPct <= 0.08
-      ? 'turnover'
-      : 'deductible';
+        ? regimeCfg.vatMode
+        : vatPct <= 0.08
+          ? 'turnover'
+          : 'deductible';
 
   const outputVat = vatPct > 0 ? monthlyRevenue * (vatPct / (1 + vatPct)) : 0;
   const netRevenue = monthlyRevenue - outputVat;
-
   const cogs = effectiveMarkupSafe > -0.95 ? netRevenue / (1 + effectiveMarkupSafe) : netRevenue;
   const inputVat = vatMode === 'deductible' ? cogs * vatPct : 0;
   const vatPayable = Math.max(0, outputVat - inputVat);
@@ -390,8 +312,8 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
     vatPct === 0
       ? 'без НДС'
       : vatMode === 'turnover'
-      ? 'с оборота ' + Math.round(vatPct * 100) + '%'
-      : 'с вычетом ' + Math.round(vatPct * 100) + '%';
+        ? 'с оборота ' + Math.round(vatPct * 100) + '%'
+        : 'с вычетом ' + Math.round(vatPct * 100) + '%';
 
   const grossProfit = netRevenue - cogs;
   const gmr = netRevenue > 0 ? grossProfit / netRevenue : 0;
@@ -411,7 +333,6 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
   let fotNet = 0;
   let fotGross = 0;
   let ndflAmount = 0;
-
   if (salaryType === 'net') {
     fotNet = basePayrollInput;
     fotGross = ndflPct < 1 ? fotNet / (1 - ndflPct) : fotNet;
@@ -433,9 +354,8 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
       : staffBonusPct * (1 + socialTaxPct);
 
   /* =========================================================
-     Часть 4: Расчетный движок (P&L, Опт, BEP, CF)
-     ========================================================= */
-
+  Часть 4: Расчетный движок (P&L, Опт, BEP, CF)
+  ========================================================= */
   // 5. Прочий OPEX, EBITDA, Амортизация и Налоги бизнеса (РФ)
   const rentMonthly = Math.max(0, Number(data.rentMonthly) || 0);
   const logisticsMonthly = Math.max(0, Number(data.logisticsMonthly) || 0);
@@ -463,8 +383,8 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
     regimeCfg && !regimeCfg.custom
       ? regimeCfg.label
       : isRevenueTax
-      ? 'от выручки без НДС (custom)'
-      : 'от прибыли (custom)';
+        ? 'от выручки без НДС (custom)'
+        : 'от прибыли (custom)';
 
   const ebt = ebitda - amortization;
   const businessTax = isRevenueTax
@@ -490,8 +410,8 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
 
   const officeExpenses = Math.max(0, Number(data.officeExpenses) || 0);
   const targetStoresCount = Math.max(1, Number(data.targetStoresCount) || 1);
-
   const requiredRetailProfit = Math.max(0, officeExpenses - wholesaleNetProfit);
+
   let breakevenStores = 0;
   if (requiredRetailProfit === 0) {
     breakevenStores = 0;
@@ -529,7 +449,6 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
   // 8. Помесячный Cash Flow на 24 месяца (для таблицы и графика)
   const rampUpMonths = Number(data.rampUpMonths) || 0;
   const rampProfile = RAMP_PROFILES[rampUpMonths] || [];
-
   const cashflow12 = [];
   const cashflow24 = [];
   let cumulativeCf = -totalInvestment;
@@ -552,7 +471,6 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
 
     const prevCum = cumulativeCf;
     cumulativeCf += mCashFlow;
-
     if (paybackReal === Infinity && cumulativeCf >= 0 && mCashFlow > 0) {
       const fraction = Math.abs(prevCum) / mCashFlow;
       paybackReal = m - 1 + fraction;
@@ -634,9 +552,8 @@ function calculateScenario(data, buyCurrencyCode, taxRegimeId, rates) {
 }
 
 /* =========================================================
-   Часть 5: Форматирование, синхронизация и renderAll
-   ========================================================= */
-
+Часть 5: Форматирование, синхронизация и renderAll
+========================================================= */
 function fmtRub(val) {
   if (!isFinite(val)) return '∞';
   return Math.round(val).toLocaleString('ru-RU') + ' ₽';
@@ -676,10 +593,8 @@ function setText(id, value) {
 
 function syncInputsFromState() {
   const data = state.scenarios[state.activeScenario];
-
   const buySel = document.getElementById('buyCurrencySelect');
   if (buySel) buySel.value = state.buyCurrency;
-
   const taxSel = document.getElementById('taxRegimeSelect');
   if (taxSel) taxSel.value = state.taxRegime;
 
@@ -725,14 +640,12 @@ function renderAll() {
     netProfitEl.textContent = fmtRub(res.netProfit);
     netProfitEl.classList.toggle('negative', res.netProfit < 0);
   }
-
   const netProfitBuy = res.buyRate > 0 ? res.netProfit / res.buyRate : 0;
   setText('kpiNetProfitBuyCurr', fmtCurr(netProfitBuy, res.buyCurrencyCode) + ' / мес.');
   setText('kpiNpm', fmtPct(res.npm, 2));
   setText('kpiGmr', fmtPct(res.gmr, 1));
   setText('kpiTotalInvest', fmtRub(res.totalInvestment));
   setText('kpiPaybackReal', fmtMonths(res.paybackReal));
-
   setText('kpiStoresNeeded', isFinite(res.breakevenStores) ? res.breakevenStores + ' маг.' : 'Не окупается');
   setText('kpiStoresLabel', res.targetStoresCount);
   setText('kpiNetworkProfit', fmtRub(res.totalNetworkProfit));
@@ -790,7 +703,6 @@ function renderAll() {
   setText('pnlCogs', fmtRub(res.cogs));
   setText('pnlGrossProfit', fmtRub(res.grossProfit));
   setText('pnlGmr', fmtPct(res.gmr, 2));
-
   setText('pnlFotNet', fmtRub(res.fotNet));
   setText('pnlNdflAmount', fmtRub(res.ndflAmount));
   setText('pnlFotGross', fmtRub(res.fotGross));
@@ -798,7 +710,6 @@ function renderAll() {
   setText('pnlAcquiring', fmtRub(res.acquiring));
   setText('pnlOpexShare', fmtPct(res.opexShare, 1));
   setText('pnlOpexTotal', fmtRub(res.opexTotal));
-
   setText('pnlEbitda', fmtRub(res.ebitda));
   setText('pnlOpm', fmtPct(res.opm, 2));
   setText('pnlAmortization', fmtRub(res.amortization));
@@ -820,7 +731,6 @@ function renderAll() {
   if (warnEl) {
     warnEl.classList.toggle('hidden', res.wholesaleMarkupPct >= 0);
   }
-
   setText('outWholesaleCogs', fmtRub(res.wholesaleCogs));
   setText('outWholesaleNetProfit', fmtRub(res.wholesaleNetProfit));
   setText('outRequiredRetailProfit', fmtRub(res.requiredRetailProfit));
@@ -844,18 +754,17 @@ function renderAll() {
 }
 
 /* =========================================================
-   Часть 6: График окупаемости, таблицы сравнения и CF
-   ========================================================= */
-
+Часть 6: График окупаемости, таблицы сравнения и CF
+========================================================= */
 function getChartColors() {
   const styles = getComputedStyle(document.documentElement);
   return {
-    grid: styles.getPropertyValue('--chart-grid').trim() || '#e2e8f0',
-    axis: styles.getPropertyValue('--chart-axis').trim() || '#94a3b8',
-    label: styles.getPropertyValue('--chart-label').trim() || '#64748b',
-    zeroLabel: styles.getPropertyValue('--chart-zero-label').trim() || '#475569',
-    lineA: styles.getPropertyValue('--primary').trim() || '#2563eb',
-    lineB: styles.getPropertyValue('--green-btn').trim() || '#16a34a'
+    grid: styles.getPropertyValue('--chart-grid').trim() || 'rgba(255,255,255,0.2)',
+    axis: styles.getPropertyValue('--chart-axis').trim() || 'rgba(255,255,255,0.4)',
+    label: styles.getPropertyValue('--chart-label').trim() || 'rgba(255,255,255,0.7)',
+    zeroLabel: styles.getPropertyValue('--chart-zero-label').trim() || 'rgba(255,255,255,0.9)',
+    lineA: styles.getPropertyValue('--primary').trim() || '#3b82f6',
+    lineB: styles.getPropertyValue('--green-btn').trim() || '#22c55e'
   };
 }
 
@@ -867,7 +776,6 @@ function renderPaybackChart(resA, resB) {
   setText('chartPaybackB', fmtMonths(resB.paybackReal));
 
   const colors = getChartColors();
-
   const ptsA = [{ month: 0, cumulative: -resA.totalInvestment }].concat(resA.cashflow24);
   const ptsB = [{ month: 0, cumulative: -resB.totalInvestment }].concat(resB.cashflow24);
 
@@ -875,7 +783,6 @@ function renderPaybackChart(resA, resB) {
     ptsB.map(function (p) { return p.cumulative; }),
     [0]
   );
-
   let minVal = Math.min.apply(null, allVals);
   let maxVal = Math.max.apply(null, allVals);
   if (minVal === maxVal) {
@@ -952,19 +859,19 @@ function renderPaybackChart(resA, resB) {
 
   container.innerHTML =
     '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="График окупаемости">' +
-      gridSvg +
-      xLabelsSvg +
-      '<line x1="' + padL + '" y1="' + zeroY + '" x2="' + (W - padR) + '" y2="' + zeroY +
-        '" stroke="' + colors.axis + '" stroke-width="1.5" stroke-dasharray="5,4" />' +
-      '<text x="' + (W - padR - 4) + '" y="' + (zeroY - 5) +
-        '" text-anchor="end" font-size="10.5" font-weight="600" fill="' + colors.zeroLabel +
-        '">Точка окупаемости (0)</text>' +
-      '<path d="' + pathA + '" fill="none" stroke="' + colors.lineA +
-        '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />' +
-      '<path d="' + pathB + '" fill="none" stroke="' + colors.lineB +
-        '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />' +
-      circlesA +
-      circlesB +
+    gridSvg +
+    xLabelsSvg +
+    '<line x1="' + padL + '" y1="' + zeroY + '" x2="' + (W - padR) + '" y2="' + zeroY +
+    '" stroke="' + colors.axis + '" stroke-width="1.5" stroke-dasharray="5,4" />' +
+    '<text x="' + (W - padR - 4) + '" y="' + (zeroY - 5) +
+    '" text-anchor="end" font-size="10.5" font-weight="600" fill="' + colors.zeroLabel +
+    '">Точка окупаемости (0)</text>' +
+    '<path d="' + pathA + '" fill="none" stroke="' + colors.lineA +
+    '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />' +
+    '<path d="' + pathB + '" fill="none" stroke="' + colors.lineB +
+    '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />' +
+    circlesA +
+    circlesB +
     '</svg>';
 }
 
@@ -990,7 +897,6 @@ function renderComparisonTable(a, b) {
     .map(function (r) {
       const diff = r.vb - r.va;
       let fmtA, fmtB, fmtDiff;
-
       if (r.type === 'money') {
         fmtA = fmtRub(r.va);
         fmtB = fmtRub(r.vb);
@@ -1004,10 +910,8 @@ function renderComparisonTable(a, b) {
         fmtB = fmtMonths(r.vb);
         fmtDiff = isFinite(diff) ? (diff > 0 ? '+' : '') + diff.toFixed(1).replace('.', ',') + ' мес.' : '—';
       }
-
       const isGood = r.invert ? diff < 0 : diff > 0;
       const cls = !isFinite(diff) || Math.abs(diff) < 0.0001 ? '' : isGood ? 'val-pos' : 'val-neg';
-
       return (
         '<tr class="' + (r.accent ? 'row-accent' : '') + '">' +
           '<td>' + r.label + '</td>' +
@@ -1030,7 +934,7 @@ function renderCashflowTable(cfList) {
       return (
         '<tr>' +
           '<td>Месяц ' + item.month + '</td>' +
-          '<td>' + item.loadPct + ' %</td>' +
+          '<td>' + item.loadPct + '%</td>' +
           '<td>' + fmtRub(item.revenue) + '</td>' +
           '<td>' + fmtRub(item.vat) + '</td>' +
           '<td>' + fmtRub(item.cogs) + '</td>' +
@@ -1045,10 +949,9 @@ function renderCashflowTable(cfList) {
 }
 
 /* =========================================================
-   Часть 7: Экспорт в Excel (XLSX через SheetJS) + CSV fallback,
-            события и запуск
-   ========================================================= */
-
+Часть 7: Экспорт в Excel (XLSX через SheetJS) + CSV fallback,
+события и запуск
+========================================================= */
 // --- Fallback: CSV, если SheetJS не загрузился ---
 function exportToCsvFallback(res, regimeName) {
   function esc(v) {
@@ -1106,7 +1009,6 @@ function exportToExcel() {
   const resB = calculateScenario(state.scenarios.B, state.buyCurrency, state.taxRegime, state.rates);
   const res = state.activeScenario === 'A' ? resA : resB;
   const regimeName = (TAX_REGIMES_RU[state.taxRegime] || TAX_REGIMES_RU.usn6).name;
-
   const today = new Date();
   const dateStr = today.toLocaleDateString('ru-RU');
 
@@ -1150,15 +1052,12 @@ function exportToExcel() {
     ['Чистая прибыль всей сети, ₽/мес.', Math.round(res.totalNetworkProfit)]
   ];
   const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
-
-  // Форматирование числовых ячеек
   wsSummary['!cols'] = [{ wch: 46 }, { wch: 20 }];
   applyNumberFormat(wsSummary, 'B8:B16', '#,##0');
   applyNumberFormat(wsSummary, 'B10:B11', '0.00');
   applyNumberFormat(wsSummary, 'B13', '0.00');
   applyNumberFormat(wsSummary, 'B20', '0.0');
   applyNumberFormat(wsSummary, 'B25:B28', '#,##0');
-
   XLSX.utils.book_append_sheet(wb, wsSummary, 'Сводка');
 
   // ---------- Лист 2: P&L магазина ----------
@@ -1205,7 +1104,6 @@ function exportToExcel() {
   applyNumberFormat(wsPnl, 'B26', '0.00');
   applyNumberFormat(wsPnl, 'B29', '#,##0');
   applyNumberFormat(wsPnl, 'B30', '0.00');
-
   XLSX.utils.book_append_sheet(wb, wsPnl, 'P&L магазина');
 
   // ---------- Лист 3: CAPEX и ТЗ ----------
@@ -1260,7 +1158,6 @@ function exportToExcel() {
   applyNumberFormat(wsCapex, 'B35', '#,##0');
   applyNumberFormat(wsCapex, 'B36', '#,##0');
   applyNumberFormat(wsCapex, 'B38', '#,##0');
-
   XLSX.utils.book_append_sheet(wb, wsCapex, 'CAPEX и ТЗ');
 
   // ---------- Лист 4: Сравнение А vs Б ----------
@@ -1287,7 +1184,6 @@ function exportToExcel() {
   applyNumberFormat(wsCmp, 'B12:D12', '#,##0');
   applyNumberFormat(wsCmp, 'B13:D14', '#,##0');
   applyNumberFormat(wsCmp, 'B15:D15', '#,##0');
-  // Подсветка разницы: зелёный / красный (упрощённо — через условное форматирование не будем, только заливка)
   XLSX.utils.book_append_sheet(wb, wsCmp, 'Сравнение А vs Б');
 
   // ---------- Лист 5: Cash Flow 24 мес. ----------
@@ -1323,7 +1219,6 @@ function exportToExcel() {
   ];
   applyNumberFormat(wsCf, 'C4:I27', '#,##0');
   applyNumberFormat(wsCf, 'B4:B27', '0');
-
   XLSX.utils.book_append_sheet(wb, wsCf, 'Cash Flow 24 мес.');
 
   // ---------- Сохранение ----------
@@ -1337,10 +1232,8 @@ function applyNumberFormat(ws, range, fmt) {
   const parts = range.split(':');
   const start = parts[0];
   const end = parts[1] || start;
-
   const startCell = XLSX.utils.decode_cell(start);
   const endCell = XLSX.utils.decode_cell(end);
-
   for (let r = startCell.r; r <= endCell.r; r++) {
     for (let c = startCell.c; c <= endCell.c; c++) {
       const addr = XLSX.utils.encode_cell({ r: r, c: c });
@@ -1509,25 +1402,10 @@ function bindEvents() {
       if (target) target.classList.add('active');
     });
   });
-
-  // Перерисовка графика при смене темы (цвета берутся из CSS-переменных)
-  const themeBtn = document.getElementById('themeToggleBtn');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      // Даём браузеру применить тему, затем перерисовываем график
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          renderAll();
-        });
-      });
-    });
-  }
 }
 
 // Запуск приложения
 document.addEventListener('DOMContentLoaded', function () {
-  initTheme();
-
   const restored = loadState();
   if (!restored) {
     initDefaultScenarios();
