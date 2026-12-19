@@ -60,8 +60,8 @@
                 <button id="exportExcelBtn" class="success">Excel (.xlsx)</button>
                 <button id="printBtn" class="primary">Печать / PDF</button>
                 
-                <!-- ИСПРАВЛЕНО: Кнопка справки теперь без target="_blank" и оформлена как button -->
-                <button onclick="window.location.href='help.html'" class="btn-link" title="Открыть справку">❓ Справка</button>
+                <!-- ИСПРАВЛЕНО: Кнопка справки теперь ссылка с правильным классом -->
+                <a href="help.html" class="btn-link" target="_blank">❓ Справка</a>
             </div>
         </header>
 
@@ -344,7 +344,6 @@
                             <span class="cbar-val" id="chartPaybackB">—</span>
                         </div>
                     </div>
-                    <!-- ИСПРАВЛЕНО: Контейнер для SVG графика -->
                     <div id="paybackChartContainer" class="svg-chart-wrap" style="background: transparent; border: none; padding: 0; min-height: 270px;">
                         <!-- SVG график будет здесь -->
                     </div>
