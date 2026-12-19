@@ -129,9 +129,6 @@ async function fetchCbrRates() {
 }
 
 /* ---------- Расчетный движок (вызов formulas.js) ---------- */
-// Примечание: Функция calculateScenario определена в formulas.js
-// Здесь мы используем её для рендеринга
-
 function fmtRub(val) {
     if (!isFinite(val)) return '∞';
     return Math.round(val).toLocaleString('ru-RU') + ' ₽';
