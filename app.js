@@ -450,6 +450,7 @@ function bindEvents() {
         });
     });
 
+    // ИСПРАВЛЕНО: правильный ID кнопки копирования
     document.getElementById('btn-copy-ab').addEventListener('click', () => {
         state.scenarios.B = JSON.parse(JSON.stringify(state.scenarios.A));
         state.activeScenario = 'B';
