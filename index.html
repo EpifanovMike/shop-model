@@ -59,7 +59,9 @@
                 <button id="resetBtn" class="secondary">Очистить</button>
                 <button id="exportExcelBtn" class="success">Excel (.xlsx)</button>
                 <button id="printBtn" class="primary">Печать / PDF</button>
-                <a href="help.html" class="btn-link" target="_blank">[? Справка]</a>
+                
+                <!-- ИСПРАВЛЕНО: Кнопка справки теперь без target="_blank" и оформлена как button -->
+                <button onclick="window.location.href='help.html'" class="btn-link" title="Открыть справку">❓ Справка</button>
             </div>
         </header>
 
@@ -342,7 +344,8 @@
                             <span class="cbar-val" id="chartPaybackB">—</span>
                         </div>
                     </div>
-                    <div id="paybackChartContainer" class="svg-chart-wrap" style="background: transparent; border: none; padding: 0;">
+                    <!-- ИСПРАВЛЕНО: Контейнер для SVG графика -->
+                    <div id="paybackChartContainer" class="svg-chart-wrap" style="background: transparent; border: none; padding: 0; min-height: 270px;">
                         <!-- SVG график будет здесь -->
                     </div>
                 </div>
