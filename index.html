@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Финансовая модель розничной сети (РФ) | Glass Edition</title>
+    <!-- ИСПРАВЛЕНО: Подключаем переименованные файлы -->
     <link rel="stylesheet" href="style_v2.css">
-    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="animations_v2.css">
     <!-- SheetJS для экспорта в Excel -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -60,8 +61,8 @@
                 <button id="exportExcelBtn" class="success">Excel (.xlsx)</button>
                 <button id="printBtn" class="primary">Печать / PDF</button>
                 
-                <!-- ИСПРАВЛЕНО: Кнопка справки теперь ссылка с правильным классом -->
-                <a href="help.html" class="btn-link" target="_blank">❓ Справка</a>
+                <!-- ИСПРАВЛЕНО: Кнопка справки теперь ссылка без target="_blank" -->
+                <a href="help_v2.html" class="btn-link" title="Открыть справку">❓ Справка</a>
             </div>
         </header>
 
@@ -375,7 +376,8 @@
 
     </div>
 
-    <script src="formulas.js"></script>
-    <script src="app.js"></script>
+    <!-- ИСПРАВЛЕНО: Подключаем переименованные JS файлы -->
+    <script src="formulas_v2.js"></script>
+    <script src="app_v2.js"></script>
 </body>
 </html>
