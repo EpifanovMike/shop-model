@@ -288,7 +288,7 @@ function renderAll() {
     setText('outSafetyMargin', fmtPct(res.safetyMargin, 1));
     setText('outRevPerSqm', fmtRub(res.revPerSqm));
     setText('outProfitPerSqm', fmtRub(res.profitPerSqm));
-    setText('outRentPerSqm', fmtRub(res.rentPerSqm));
+    setText('outRentPerSqm', fmtRub(rentPerSqm));
     setText('outStockTurnover', res.stockTurnover.toFixed(2).replace('.', ',') + ' мес.');
     setText('outPaybackIdeal', fmtMonths(res.paybackIdeal));
     setText('outPaybackReal', fmtMonths(res.paybackReal));
