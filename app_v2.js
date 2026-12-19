@@ -1,5 +1,5 @@
 /* =========================================================
-app_v2.js — Финансовая модель розничной сети (РФ) Glass Edition
+app.js — Финансовая модель розничной сети (РФ) Glass Edition
 ========================================================= */
 const STORAGE_KEY = 'retail_finmodel_ru_v1';
 const BUY_CURRENCIES = {
@@ -128,7 +128,7 @@ async function fetchCbrRates() {
     }
 }
 
-/* ---------- Расчетный движок (вызов formulas_v2.js) ---------- */
+/* ---------- Расчетный движок (вызов formulas.js) ---------- */
 function fmtRub(val) {
     if (!isFinite(val)) return '∞';
     return Math.round(val).toLocaleString('ru-RU') + ' ₽';
