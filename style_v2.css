@@ -1,5 +1,5 @@
 /* =========================================================
-GLASS THEME V2 — Переменные и Базовые стили
+GLASS THEME V2 — Переменные
 ========================================================= */
 :root {
 --glass-bg: rgba(255, 255, 255, 0.06);
@@ -24,18 +24,15 @@ GLASS THEME V2 — Переменные и Базовые стили
 --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 --shadow-lg: 0 16px 48px rgba(124, 108, 255, 0.25);
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
+{ box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-  }
+html { scroll-behavior: auto; }
+*, *::before, *::after {
+animation-duration: 0.001ms !important;
+transition-duration: 0.001ms !important;
 }
-
+}
 body {
 font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 color: var(--text);
@@ -50,7 +47,6 @@ font-size: 13px;
 padding: 14px;
 position: relative;
 }
-
 /* ===== Плавающие пятна фона ===== */
 .bg-blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .blob {
@@ -63,14 +59,12 @@ opacity: 0.5;
 .blob--2 { width: 420px; height: 420px; background: var(--accent-2); bottom: -140px; right: -80px; }
 .blob--3 { width: 360px; height: 360px; background: var(--accent-3); top: 45%; left: 55%; opacity: 0.25; }
 .container { max-width: 1380px; margin: 0 auto; position: relative; z-index: 1; }
-
 /* Скроллбар */
-* { scrollbar-color: rgba(255,255,255,0.2) transparent; scrollbar-width: thin; }
+{ scrollbar-color: rgba(255,255,255,0.2) transparent; scrollbar-width: thin; }
 *::-webkit-scrollbar { width: 10px; height: 10px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 6px; }
 *::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
-
 /* =========================================================
 ШАПКА
 ========================================================= */
@@ -89,7 +83,6 @@ border: 1px solid var(--glass-border);
 border-radius: var(--radius);
 box-shadow: var(--shadow);
 }
-
 .title-group { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; flex: 1 1 auto; min-width: 0; }
 .topbar h1 {
 font-size: 19px;
@@ -101,7 +94,6 @@ color: transparent;
 background-size: 200% 200%;
 animation: gradientShift 6s ease infinite;
 }
-
 .plan-tabs {
 display: flex;
 gap: 4px;
@@ -130,7 +122,6 @@ color: #fff;
 font-weight: 700;
 box-shadow: 0 4px 12px rgba(124, 108, 255, 0.4);
 }
-
 #btn-copy-ab {
 background: rgba(255,255,255,0.06);
 color: var(--accent-2);
@@ -140,9 +131,7 @@ border: 1px solid var(--glass-border);
 white-space: nowrap;
 }
 #btn-copy-ab:hover { background: rgba(70, 214, 255, 0.15); }
-
 .print-badge { display: none; font-size: 12px; font-weight: 600; color: var(--text-dim); }
-
 .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
 select, button {
 padding: 7px 13px;
@@ -168,7 +157,6 @@ outline: 2px solid var(--accent-2);
 outline-offset: 1px;
 }
 select option { background: #1a1d2e; color: var(--text); }
-
 button.primary {
 background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
 color: #fff;
@@ -179,7 +167,6 @@ button.primary:hover {
 transform: translateY(-1px);
 box-shadow: 0 8px 24px rgba(124, 108, 255, 0.5);
 }
-
 button.success {
 background: linear-gradient(90deg, #10b981, #4ade80);
 color: #fff;
@@ -187,9 +174,8 @@ border: none;
 box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
 }
 button.success:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5); }
-
 .btn-link {
-display: inline-flex;
+display: inline-flex; /* ИСПРАВЛЕНО: было block/inline, теперь flex для выравнивания */
 align-items: center;
 justify-content: center;
 padding: 7px 13px;
@@ -197,7 +183,7 @@ border: 1px solid var(--glass-border);
 border-radius: 10px;
 background: var(--glass-bg);
 color: var(--text);
-text-decoration: none;
+text-decoration: none; /* ИСПРАВЛЕНО: убрано подчеркивание */
 font-size: 12.5px;
 font-weight: 500;
 transition: all 0.2s;
@@ -206,7 +192,6 @@ backdrop-filter: blur(8px);
 white-space: nowrap;
 }
 .btn-link:hover { background: var(--glass-bg-strong); border-color: var(--glass-border-strong); }
-
 /* =========================================================
 KPI
 ========================================================= */
@@ -255,7 +240,6 @@ background-clip: text;
 color: transparent;
 word-break: break-word;
 }
-
 /* =========================================================
 СТРУКТУРА ВЫРУЧКИ
 ========================================================= */
@@ -290,7 +274,6 @@ background-clip: unset !important;
 .structure-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; }
 .leg-item { display: flex; align-items: center; gap: 6px; color: var(--text-dim); font-weight: 500; }
 .leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; box-shadow: 0 0 8px currentColor; }
-
 .stacked-bar {
 display: flex;
 height: 20px;
@@ -313,7 +296,6 @@ overflow: hidden;
 white-space: nowrap;
 box-shadow: inset 0 0 10px rgba(255,255,255,0.15);
 }
-
 /* =========================================================
 СЕТКА И КАРТОЧКИ
 ========================================================= */
@@ -325,7 +307,6 @@ align-items: start;
 margin-bottom: 12px;
 }
 .col { display: flex; flex-direction: column; gap: 12px; }
-
 .card {
 background: var(--glass-bg);
 backdrop-filter: blur(var(--glass-blur));
@@ -354,7 +335,6 @@ background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
 background-clip: text;
 color: transparent;
 }
-
 .row {
 display: flex;
 justify-content: space-between;
@@ -386,7 +366,6 @@ box-shadow: 0 0 0 3px rgba(70, 214, 255, 0.15);
 }
 .row .val { font-weight: 600; text-align: right; white-space: nowrap; color: var(--text); }
 hr { border: none; border-top: 1px solid var(--glass-border); margin: 6px 0; }
-
 .row.highlight {
 background: var(--green-bg);
 color: var(--green);
@@ -406,7 +385,6 @@ border-color: rgba(248, 113, 113, 0.25);
 .row.total { font-weight: 700; font-size: 13.5px; margin-top: 6px; }
 .negative-text { color: var(--red) !important; }
 .positive-text { color: var(--green) !important; }
-
 .alert {
 display: none;
 margin-top: 10px;
@@ -419,7 +397,6 @@ font-size: 12px;
 backdrop-filter: blur(8px);
 -webkit-backdrop-filter: blur(8px);
 }
-
 /* =========================================================
 СРАВНЕНИЕ
 ========================================================= */
@@ -429,6 +406,7 @@ grid-template-columns: 1.5fr 1fr;
 gap: 20px;
 align-items: start;
 }
+/* Обёртка таблицы — горизонтальный скролл на мобильном */
 .compare-table-wrap {
 overflow-x: auto;
 -webkit-overflow-scrolling: touch;
@@ -464,7 +442,6 @@ position: sticky;
 top: 0;
 }
 .compare-table tr:hover td { background: rgba(255,255,255,0.03); }
-
 .compare-bars {
 display: flex;
 flex-direction: column;
@@ -499,7 +476,6 @@ box-shadow: 0 0 10px currentColor;
 .cbar-fill.plan-a { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: var(--accent-2); }
 .cbar-fill.plan-b { background: linear-gradient(90deg, var(--accent-3), var(--accent-1)); color: var(--accent-3); }
 .cbar-val { width: 100px; text-align: right; font-weight: 600; color: var(--text); flex-shrink: 0; }
-
 /* =========================================================
 ТУЛТИПЫ
 ========================================================= */
@@ -553,7 +529,6 @@ backdrop-filter: blur(12px);
 -webkit-backdrop-filter: blur(12px);
 }
 .tip:hover::after { opacity: 1; }
-
 /* =========================================================
 АНИМАЦИЯ ОБНОВЛЕНИЯ ЗНАЧЕНИЙ
 ========================================================= */
@@ -562,7 +537,6 @@ backdrop-filter: blur(12px);
 100% { background-color: transparent; }
 }
 .value-updated { animation: valueFlash 0.8s ease-out; }
-
 /* =========================================================
 АДАПТИВ — ПЛАНШЕТ (до 1024px)
 ========================================================= */
@@ -571,7 +545,6 @@ backdrop-filter: blur(12px);
 .compare-layout { grid-template-columns: 1fr; }
 .kpi-strip { grid-template-columns: repeat(2, 1fr); }
 }
-
 /* =========================================================
 АДАПТИВ — МОБИЛЬНЫЙ (до 768px)
 ========================================================= */
@@ -620,7 +593,6 @@ padding: 7px 6px;
 .cbar-val { width: 80px; font-size: 11px; }
 .structure-legend { font-size: 10.5px; gap: 8px; }
 }
-
 /* =========================================================
 АДАПТИВ — МАЛЕНЬКИЙ МОБИЛЬНЫЙ (до 480px)
 ========================================================= */
@@ -642,7 +614,6 @@ min-width: 0;
 .card h2 { font-size: 12.5px; }
 .structure-header h2 { font-size: 12px !important; }
 }
-
 /* =========================================================
 ПЕЧАТЬ
 ========================================================= */
