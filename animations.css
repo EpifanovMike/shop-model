@@ -12,11 +12,12 @@ to   { opacity: 1; transform: translateY(0); }
 .col:nth-child(1) .card:nth-child(2) { animation: fadeUp 0.7s ease-out 0.45s both; }
 /* Колонка 2: P&L */
 .col:nth-child(2) .card:nth-child(1) { animation: fadeUp 0.7s ease-out 0.35s both; }
-/* Колонка 3: Маркетинг + Рентабельность */
+/* Колонка 3: Custom Tax (3a) + Опт/Офис (4) + Эффективность (5) */
 .col:nth-child(3) .card:nth-child(1) { animation: fadeUp 0.7s ease-out 0.40s both; }
-.col:nth-child(3) .card:nth-child(2) { animation: fadeUp 0.7s ease-out 0.55s both; }
+.col:nth-child(3) .card:nth-child(2) { animation: fadeUp 0.7s ease-out 0.50s both; }
+.col:nth-child(3) .card:nth-child(3) { animation: fadeUp 0.7s ease-out 0.60s both; }
 /* Блок сравнения сценариев */
-.grid + .card { animation: fadeUp 0.7s ease-out 0.60s both; }
+.grid + .card { animation: fadeUp 0.7s ease-out 0.70s both; }
 /* ===== Плавающие пятна фона ===== */
 @keyframes blobFloat {
 0%   { transform: translate(0, 0) scale(1); }
